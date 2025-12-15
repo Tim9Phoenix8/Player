@@ -10,6 +10,24 @@ const musicDuration = document.querySelector('.song-duration');
 const playBtn = document.querySelector('.play-btn');
 const forwardBtn = document.querySelector('.forward-btn');
 const backwardBtn = document.querySelector('.backward-btn');
+const volumeSlider = document.querySelector('.volume-slider');
+const audio = document.getElementById('audio');
+
+function updateVolume() {
+  const value = volumeSlider.value * 100;
+
+  audio.volume = volumeSlider.value;
+
+  volumeSlider.style.background = `
+    linear-gradient(
+      to right,
+      rgb(2, 84, 122) ${value}%,
+    rgba(82, 182, 228, 0.21) ${value}%)`;
+}
+
+
+volumeSlider.addEventListener('input', updateVolume);
+
 
 playBtn.addEventListener('click',() => {
     if(playBtn.className.includes('pause')){

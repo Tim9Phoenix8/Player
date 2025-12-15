@@ -28,7 +28,7 @@ a {
 
 .title {
   text-align: center;
-  color: #ffff;
+  color: #ffffff;
   font-weight: 100;
   letter-spacing: 1px;
   font-size: 50px;
@@ -39,7 +39,7 @@ a {
 .banner-container {
   width: 1200px;
   height: 650px;
-  border: 0.1px solid #ffff;
+  border: 0.1px solid #ffffffa9;
   border-radius: 1%;
   display: flex;
   justify-content: space-around;
@@ -50,16 +50,17 @@ a {
 .music-player {
   width: 400px;
   height: 600px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(5, 255, 255, 0.300);
   border-radius: 2%;
   margin-right: 100px;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 0px 30px 10px rgba(5, 255, 255, 0.2);
+  box-shadow: 0 0px 30px 10px rgba(5, 255, 255, 0.300);
   display: flex;
   justify-content: start;
   flex-direction: column;
   align-items: center;
+  position: relative;
 }
 .music-list {
   width: 450px;
@@ -88,12 +89,15 @@ a {
   height: 250px;
   border-radius: 50%;
   background-size: cover;
-  box-shadow: 0 0 15px 10px rgba(5, 133, 192, 0.7);
+  box-shadow: 0 0 30px 15px rgba(5, 255, 255, 0.7);
   animation: rotate 20s linear infinite;
-  animation-play-state:paused;
+  animation-play-state:  paused;
+  
+  
 }
-.disk.play{
-  animation-play-state:running ;
+.disk.play {
+  animation-play-state: running;
+  
 }
 .disk::before {
   content: "";
@@ -104,7 +108,9 @@ a {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgb(5, 133, 192);
+  background: rgba(5, 255, 255, 0.61);
+  animation: pulse 2s linear infinite;
+  
 }
 .song-slider {
   width: 90%;
@@ -124,7 +130,7 @@ a {
   width: 2px;
   height: 20px;
   background: rgb(82, 182, 228);
-  box-shadow: -400px 0 0 400px rgb(2, 84, 122);
+  box-shadow: -400px 0 0 400px rgba(3, 152, 221, 0.774);
 }
 .current-time,
 .song-duration {
@@ -144,86 +150,100 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top:25px;
+  margin-top: 25px;
+}
+.volume-control {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transform: rotate(-90deg);
 }
 .play-btn {
   position: relative;
   width: 60px;
   height: 60px;
   border-radius: 60%;
-  background: #ffff;
+  background: #ffffffe3;
   cursor: pointer;
   border: none;
 }
 
-.play-btn span{
+.play-btn span {
   position: absolute;
   top: 50%;
   left: 25%;
-  transform: translateY(-50%) ;
+  transform: translateY(-50%);
   width: 10px;
   height: 30px;
   border-radius: 2px;
-  background:rgba(5, 133, 192, 0.7);
-  transition: .5s;
-  clip-path: polygon(0 0,100% 0, 100% 100%, 0% 100%);
+  background: rgba(5, 133, 192, 0.7);
+  transition: 0.5s;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
 }
-.play-btn span:nth-child(2){
+.play-btn span:nth-child(2) {
   left: 55%;
   transform-origin: center;
 }
-.play-btn.pause span:nth-child(2){
-  transform: translateY(-50%) scaleY(0)
+.play-btn.pause span:nth-child(2) {
+  transform: translateY(-50%) scaleY(0);
 }
-.play-btn.pause span:nth-child(1){
+.play-btn.pause span:nth-child(1) {
   width: 35%;
   left: 53%;
   transform: translate(-50%, -50%);
   border-radius: 0;
-   clip-path: polygon(0 0,100% 50%, 100% 50%, 0% 100%);
+  clip-path: polygon(0 0, 100% 50%, 100% 50%, 0% 100%);
 }
-.play-btn.pause{
+.play-btn.pause {
   animation: pulse 2s linear infinite;
 }
 
-@keyframes pulse{
-  0%{
+@keyframes pulse {
+  0% {
     box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.9);
   }
-  20%{
+  20% {
     box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9);
   }
-  40%{
+  40% {
     box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8);
   }
-  60%{
+  60% {
     box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.7);
   }
-  80%{
-    box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.6) ;
+  80% {
+    box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.6);
   }
-  100%{
-    box-shadow: 0 0 4px 0px rgba(255, 255, 255, 0.6) ;
+  100% {
+    box-shadow: 0 0 4px 0px rgba(255, 255, 255, 0.6);
   }
-   
 }
-.btn{
+.btn {
   width: 40px;
   height: 40px;
-  background:#ffff;
-  display:flex;
+  background: #ffff;
+  display: flex;
   justify-content: center;
   align-items: center;
-  border:none;
+  border: none;
   border-radius: 50%;
   cursor: pointer;
 }
 
-@keyframes rotate{
-  0%{
+@keyframes rotate {
+  0% {
     transform: rotate(0);
   }
-  100%{
+  100% {
     transform: rotate(360deg);
   }
 }
