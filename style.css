@@ -16,7 +16,7 @@ a {
 }
 
 .banner {
-  background-image: url(img/dzhojstik_kontroller_gejmpad_126439_1920x1080.jpg);
+  background-image: url(img/164771-metropoliya-zdanie-purpur-muzyka-teatralnoe_iskusstvo-1920x1080.jpg);
   background-size: cover;
   background-position: center;
   height: 100vh;
@@ -48,56 +48,110 @@ a {
   box-shadow: 0 1px 20px rgba(255, 255, 255, 1);
 }
 .music-player {
-  width: 400px;
-  height: 600px;
-  background: rgba(5, 255, 255, 0.300);
-  border-radius: 2%;
+  width: 350px;
+  height: 500px;
+  background: rgba(255, 5, 88, 0.418);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 5, 88, 0.336);
   margin-right: 100px;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 0px 30px 10px rgba(5, 255, 255, 0.300);
+  box-shadow: 0 0px 25px 12px rgba(255, 5, 88, 0.555);
   display: flex;
   justify-content: start;
   flex-direction: column;
   align-items: center;
   position: relative;
 }
-.music-list {
-  width: 450px;
+.playlist-container {
+  width: 350px;
   height: 500px;
-  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2%;
+  background: rgba(5, 255, 255, 0.486);
+  box-shadow: 0 0px 30px 10px rgba(5, 255, 255, 0.726);
 }
+
+.playlist {
+  width: 350px;
+  max-height: 500px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 25px rgba(5, 255, 255, 0.15),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 20;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+.playlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 10px 12px;
+  margin-bottom: 8px;
+
+  border-radius: 12px;
+  cursor: pointer;
+
+  color: #dffaff;
+  font-size: 14px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.08),
+    rgba(255, 0, 255, 0.05)
+  );
+}
+.playlist-item:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.25),
+    rgba(255, 0, 255, 0.15)
+  );
+
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+
+  transform: translateX(4px);
+}
+.playlist-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.45),
+    rgba(255, 0, 255, 0.35)
+  );
+
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+}
+.playlist-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.playlist-artist {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
 .music-name,
 .artist-name {
   text-align: center;
   color: #ffff;
 }
-.music-name {
-  font-size: 40px;
-  margin-bottom: 10px;
-  margin-top: 50px;
-}
-.artist-name {
-  font-size: 20px;
-  margin: 0;
-}
+
 .disk {
   position: relative;
   display: block;
-  margin: 40px auto;
-  width: 250px;
-  height: 250px;
+  margin-top: 130px;
+  width: 150px;
   border-radius: 50%;
   background-size: cover;
   box-shadow: 0 0 30px 15px rgba(5, 255, 255, 0.7);
-  animation: rotate 20s linear infinite;
-  animation-play-state:  paused;
-  
-  
+  animation: rotate 4s linear infinite;
+  animation-play-state: paused;
 }
 .disk.play {
   animation-play-state: running;
-  
 }
 .disk::before {
   content: "";
@@ -108,13 +162,13 @@ a {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(5, 255, 255, 0.61);
-  animation: pulse 2s linear infinite;
-  
+  background: rgb(5, 255, 255);
+  animation: pulse 10s linear infinite;
 }
 .song-slider {
   width: 90%;
   position: relative;
+  margin-top: 120px;
 }
 .seek-bar {
   -webkit-appearance: none;
