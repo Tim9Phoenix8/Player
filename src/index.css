@@ -1,0 +1,411 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body, html {
+  padding: 0;
+  margin: 0;
+  font-family: "Ubuntu", sans-serif;
+}
+
+ul, li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #ffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+.banner {
+  background-image: url('/assets/img/164771-metropoliya-zdanie-purpur-muzyka-teatralnoe_iskusstvo-1920x1080.jpg');
+  background-size: cover;
+  background-position: center;
+  height:100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.title-cont {
+  width: 1150px;
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  text-align: center;
+  color: #ffffff;
+  font-weight: 100;
+  letter-spacing: 1px;
+  font-size: 55px;
+  margin: 0;
+  text-shadow: 0 0 15px #00fffb, 0 0 50px #0081bc;
+  border: 1px solid cyan;
+  box-shadow: 0px 0px 10px cyan, 0px 0px 15px cyan inset;
+  width: 500px;
+  backdrop-filter: blur(3px);
+  margin-top: 100px;
+  border-bottom: 0;
+  border-radius: 7% 7% 0 0;
+}
+
+.banner-container {
+  width: 1150px;
+  height: 650px;
+  border: 1px solid cyan;
+  border-radius: 1%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(5, 255, 255, 0.096);
+  box-shadow: 0px 0px 15px cyan, 0px 0px 15px cyan inset;
+  backdrop-filter: blur(3px);
+  position: fixed;
+}
+
+
+.music-player {
+  width: 350px;
+  height: 500px;
+  background: rgba(255, 5, 88, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 5, 88, 1);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0px 25px 12px rgba(255, 5, 88, 0.8);
+  display: flex;
+  justify-content: start;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  backdrop-filter: blur(3px);
+}
+
+
+.playlist-container {
+  width: 350px;
+  height: 500px;
+  border-radius: 2%;
+  background: rgba(5, 255, 255, 0.486);
+  box-shadow: 0 0px 30px 10px rgba(5, 255, 255, 0.726);
+  backdrop-filter: blur(3px);
+}
+
+.playlist {
+  width: 350px;
+  max-height: 500px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 25px rgba(5, 255, 255, 0.15),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 20;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+
+.playlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #dffaff;
+  font-size: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.08),
+    rgba(255, 0, 255, 0.05)
+  );
+}
+
+.playlist-item:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.25),
+    rgba(255, 0, 255, 0.15)
+  );
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  transform: translateX(4px);
+}
+
+.playlist-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.45),
+    rgba(255, 0, 255, 0.35)
+  );
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+}
+
+.playlist-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.playlist-artist {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+
+.music-name,
+.artist-name {
+  text-align: center;
+  color: #ffff;
+  text-shadow: 0 0 7px  #00fffb, 5px 0 1px  #0081bc;
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.music-name {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  max-height: 2.4rem;
+}
+
+.artist-name {
+  margin-top: 5px;
+  margin-bottom: 30px; 
+  font-size: 1rem;
+  line-height: 1.2;
+  max-height: 1.2rem;
+  opacity: 0.9;
+}
+
+.disk {
+  position: relative;
+  display: block;
+  margin-top: 15px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid cyan;
+  animation: d-pulse 0.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.disk.play {
+  animation-play-state: running;
+}
+
+
+
+.song-slider {
+  width: 90%;
+  position: relative;
+  margin-top: 15px;
+}
+
+.seek-bar {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 10px;
+  background: rgba(62, 194, 255, 0.281);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.seek-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 20px;
+  background: rgb(82, 182, 228);
+  box-shadow: -400px 0 0 400px cyan;
+}
+
+.current-time,
+.song-duration {
+  font-size: 14px;
+  color: #ffff;
+}
+
+.current-time {
+  position: absolute;
+  left: 5px;
+  top: -20px;
+}
+
+.song-duration {
+  position: absolute;
+  right: 0;
+  top: -20px;
+}
+
+
+.controls {
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.volume-control {
+  position: absolute;
+  right: -45px;
+  top: 45%;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transform: rotate(-90deg);
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffff;
+  border: 1px solid rgba(233, 41, 105,1);
+ box-shadow: 0 0 5px 3px rgba(233, 41, 105,1);
+}
+
+.play-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 60%;
+  background: #ffffff00;
+  cursor: pointer;
+  border: 1px solid #ffff;
+}
+
+.play-btn span {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 30px;
+  border-radius: 2px;
+  background: rgb(255, 255, 255);
+  transition: 0.5s;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.play-btn span:nth-child(2) {
+  left: 55%;
+  transform-origin: center;
+}
+
+.play-btn.pause span:nth-child(2) {
+  transform: translateY(-50%) scaleY(0);
+}
+
+.play-btn.pause span:nth-child(1) {
+  width: 35%;
+  left: 53%;
+  transform: translate(-50%, -50%);
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 50%, 100% 50%, 0% 100%);
+}
+
+.play-btn.pause {
+  animation: pulse 2s linear infinite;
+}
+
+
+.btn {
+  width: 40px;
+  height: 40px;
+  background: #ffffff00;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ffff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.btn img {
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
+}
+
+@keyframes d-pulse {
+  0% {
+    box-shadow: 0 0 4px 1px cyan;
+  }
+  15% {
+    box-shadow: 0 0 6px 1px cyan;
+  }
+  30% {
+    box-shadow: 0 0 8px 1px cyan;
+  }
+  45% {
+    box-shadow: 0 0 10px 1px cyan;
+  }
+  60% {
+    box-shadow: 0 0 12px 1px cyan;
+  }
+  75% {
+    box-shadow: 0 0 8px 1px cyan;
+  }
+  90% {
+    box-shadow: 0 0 6px 1px cyan;
+  }
+  100% {
+    box-shadow: 0 0 4px 1px cyan;
+  }
+  
+}
+
+
+
+
+.playlist::-webkit-scrollbar {
+  display: none;
+}
+
+.playlist {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.playlist-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+  display: block;
+}
+
+
+.audio-element {
+  display: none;
+}
+
+
+@layer utilities {
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+  
+  .text-shadow-neon {
+    text-shadow: 0 0 15px #00fffb, 0 0 50px #0081bc;
+  }
+}
